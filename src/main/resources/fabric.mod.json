@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "zimtotemguard",
+  "version": "${version}",
+  "name": "Zim Totem Guard",
+  "description": "Protects the totem in your offhand / 9th slot from accidental inventory clicks. Glowstone dust can be dropped but never placed into a slot.",
+  "icon": "assets/zimtotemguard/icon.png",
+  "authors": [
+    "Zimberkik"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.zimsoft.zimtotemguard.ZimTotemGuard"
+    ]
+  },
+  "mixins": [
+    "zimtotemguard.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21"
+  }
+}

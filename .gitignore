@@ -1,0 +1,16 @@
+# Gradle / Loom
+.gradle/
+build/
+run/
+out/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# Backups и локальный мусор
+backups/
+*.log
