@@ -12,6 +12,7 @@ import net.minecraft.screen.slot.SlotActionType;
  * Правила защиты:
  *  - тотем из левой руки / 9-го слота не улетает в ПУСТОЙ слот инвентаря;
  *  - в занятый слот (свап) тотем можно;
+ *  - тотемы в остальных ячейках двигаются свободно;
  *  - glowstone dust нельзя положить ни в один слот / руку, но выкинуть можно.
  */
 public final class Guard {
@@ -24,6 +25,9 @@ public final class Guard {
     private static final int ZONE_NINTH = 1;
     private static final int ZONE_OFFHAND = 2;
     private static final int ZONE_NONE = -1;
+
+    /** Тотем сейчас на курсоре и был взят именно из 9-го слота / левой руки. */
+    private static boolean armedTotem = false;
 
     private Guard() {
     }
@@ -55,9 +59,16 @@ public final class Guard {
                 if (glowOnCursor) {
                     return true;
                 }
-                // Тотем, который уже держим (взят из руки/9-го слота), не уходит в пустую ячейку.
-                if (totemOnCursor && target.isEmpty() && zone(slot) == ZONE_NORMAL) {
-                    return true;
+                if (totemOnCursor) {
+                    // Тотем на курсоре: в пустую ячейку только если он из защищённого слота.
+                    if (target.isEmpty() && armedTotem && !isProtected(slot)) {
+                        return true;
+                    }
+                    return false;
+                }
+                // Запоминаем, что тотем взят из 9-го слота или левой руки.
+                if (cursor.isEmpty() && !target.isEmpty() && target.isOf(TOTEM) && isProtected(slot)) {
+                    armedTotem = true;
                 }
                 return false;
             }
@@ -75,7 +86,7 @@ public final class Guard {
                 }
                 boolean srcTotem = !src.isEmpty() && src.isOf(TOTEM);
                 // Тотем из руки/9-го слота не уходит в пустую ячейку инвентаря.
-                if (srcTotem && target.isEmpty() && zone(slot) == ZONE_NORMAL) {
+                if (srcTotem && target.isEmpty() && isProtected(source)) {
                     return true;
                 }
                 return false;
@@ -84,8 +95,7 @@ public final class Guard {
                 if (!target.isEmpty() && target.isOf(GLOW)) {
                     return true;
                 }
-                int z = zone(slot);
-                if (!target.isEmpty() && target.isOf(TOTEM) && (z == ZONE_NINTH || z == ZONE_OFFHAND)) {
+                if (!target.isEmpty() && target.isOf(TOTEM) && isProtected(slot)) {
                     return true;
                 }
                 return false;
@@ -114,6 +124,12 @@ public final class Guard {
             }
         }
         return null;
+    }
+
+    /** 9-й слот хотбара или левая рука — места, откуда тотем не выносим. */
+    private static boolean isProtected(Slot slot) {
+        int z = zone(slot);
+        return z == ZONE_NINTH || z == ZONE_OFFHAND;
     }
 
     private static int zone(Slot slot) {
