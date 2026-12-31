@@ -1,6 +1,13 @@
-# Zim Totem Guard
+<p align="center">
+  <img src="icon.png" width="160" alt="Zim Totem Guard">
+</p>
 
-Клиентский Fabric-мод для 1.21.11. Защищает тотем от случайного клика в инвентаре и не даёт положить Glowstone Dust в слоты.
+<h1 align="center">Zim Totem Guard</h1>
+
+<p align="center">
+  Клиентский Fabric-мод для 1.21.11. Защищает тотем от случайного клика в инвентаре<br>
+  и не даёт положить Glowstone Dust в слоты.
+</p>
 
 ## Коротко
 
