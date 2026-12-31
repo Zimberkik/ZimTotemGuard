@@ -14,6 +14,7 @@
 - **Где:** `C:\ERA 3.6\ZimTotemGuard`, собранный jar — `build\libs\ZimTotemGuard-1.0.0.jar`
 - **Куда ставится:** `C:\Users\NAVI\AppData\Roaming\PrismLauncher\instances\PvP 1.21.11\minecraft\mods`
 - Ставится **вместо** `fdelay` (старый jar переименован в `fdelay-1.0.1.jar.disabled`)
+- **Релиз:** [v1.0.0](https://github.com/Zimberkik/ZimTotemGuard/releases/latest) — jar + zip с исходниками
 
 ```powershell
 $env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
