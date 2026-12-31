@@ -9,22 +9,18 @@
   и не даёт положить Glowstone Dust в слоты.
 </p>
 
-## Коротко
+<p align="center">
+  <img src="https://img.shields.io/github/v/release/Zimberkik/ZimTotemGuard?style=flat-square" alt="Release">
+  <img src="https://img.shields.io/badge/Minecraft-1.21.11-brightgreen?style=flat-square" alt="Minecraft">
+  <img src="https://img.shields.io/badge/Fabric-0.18.4%2B-blue?style=flat-square" alt="Fabric">
+  <img src="https://img.shields.io/badge/Java-21-orange?style=flat-square" alt="Java">
+</p>
 
-- **Где:** `C:\ERA 3.6\ZimTotemGuard`, собранный jar — `build\libs\ZimTotemGuard-1.0.0.jar`
-- **Куда ставится:** `C:\Users\NAVI\AppData\Roaming\PrismLauncher\instances\PvP 1.21.11\minecraft\mods`
-- Ставится **вместо** `fdelay` (старый jar переименован в `fdelay-1.0.1.jar.disabled`)
-- **Релиз:** [v1.0.0](https://github.com/Zimberkik/ZimTotemGuard/releases/latest) — jar + zip с исходниками
+## Установка
 
-```powershell
-$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot"
-cd "C:\ERA 3.6\ZimTotemGuard"
-.\gradlew.bat build --no-daemon
-```
-
-```powershell
-Copy-Item "C:\ERA 3.6\ZimTotemGuard\build\libs\ZimTotemGuard-1.0.0.jar" "C:\Users\NAVI\AppData\Roaming\PrismLauncher\instances\PvP 1.21.11\minecraft\mods" -Force
-```
+1. Скачай `ZimTotemGuard-1.0.0.jar` из [последнего релиза](https://github.com/Zimberkik/ZimTotemGuard/releases/latest).
+2. Положи его в папку `mods` своего Fabric-профиля 1.21.11.
+3. Запусти игру. Fabric API не требуется, мод полностью клиентский — на сервере ничего ставить не нужно.
 
 ## Что делает
 
@@ -39,11 +35,21 @@ Copy-Item "C:\ERA 3.6\ZimTotemGuard\build\libs\ZimTotemGuard-1.0.0.jar" "C:\User
 - Не кладётся ни в один слот инвентаря, ни в руку, ни в хотбар — любые попытки блокируются.
 - Выкинуть можно: взять на курсор и нажать Q (или клик мимо окна).
 
+## Сборка из исходников
+
+```powershell
+# нужен JDK 21
+$env:JAVA_HOME = "путь\к\jdk-21"
+.\gradlew.bat build --no-daemon
+```
+
+Готовый jar появится в `build/libs/ZimTotemGuard-1.0.0.jar`.
+
 ## Гайд для ИИ
 
 ### Стек
 - Fabric Loom **1.14-SNAPSHOT** (резолвится в 1.14.10), Gradle **9.2.1**, Java **21**, Yarn **1.21.11+build.4**, Loader 0.18.4.
-- Шаблон взят из `C:\MCmods_raw\ChatHider1211` (рабочая связка под 1.21.11). Fabric API не требуется.
+- Fabric API не используется.
 
 ### Структура
 ```
